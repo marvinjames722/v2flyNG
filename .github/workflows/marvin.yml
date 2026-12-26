@@ -20,7 +20,7 @@ jobs:
           cd V2flyNG/app/src/main/res
           sed -i 's|\(name="app_name"[^>]*>\)[^<]*<|\1PROF. MARVIN VPN<|' values*/strings.xml
           mkdir -p drawable-nodpi
-          cp "$GITHUB_WORKSPACE/marvin_bg.jpg" drawable-nodpi/
+                    cp "$GITHUB_WORKSPACE/marvin_bg.jpg" "$GITHUB_WORKSPACE/marvin_icon.png" drawable-nodpi/ && sed -i 's|android:icon="[^"]*"|android:icon="@drawable/marvin_icon"|; s|android:roundIcon="[^"]*"|android:roundIcon="@drawable/marvin_icon"|' ../AndroidManifest.xml
           python3 - <<'EOF'
           import xml.etree.ElementTree as E
           n='http://schemas.android.com/apk/res/android'
