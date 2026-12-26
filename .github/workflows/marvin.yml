@@ -1,0 +1,42 @@
+name: Build Marvin VPN
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Get V2Ray core
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download -R 2dust/AndroidLibV2rayLite -p '*.aar' -D V2flyNG/app/libs
+      - name: Add name and background
+        run: |
+          cd V2flyNG/app/src/main/res
+          sed -i 's|\(name="app_name"[^>]*>\)[^<]*<|\1PROF. MARVIN VPN<|' values*/strings.xml
+          mkdir -p drawable-nodpi
+          cp "$GITHUB_WORKSPACE/marvin_bg.jpg" drawable-nodpi/
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as E
+          n='http://schemas.android.com/apk/res/android'
+          E.register_namespace('android',n)
+          E.register_namespace('app','http://schemas.android.com/apk/res-auto')
+          E.register_namespace('tools','http://schemas.android.com/tools')
+          t=E.parse('layout/activity_main.xml')
+          t.getroot().set('{%s}background'%n,'@drawable/marvin_bg')
+          t.write('layout/activity_main.xml')
+          EOF
+      - name: Build
+        run: |
+          cd V2flyNG
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marvin-vpn
+          path: V2flyNG/app/build/outputs/apk/**/*.apk
