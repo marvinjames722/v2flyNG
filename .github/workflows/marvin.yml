@@ -34,7 +34,7 @@ jobs:
       - name: Build
         run: |
           cd V2flyNG
-          chmod +x gradlew
+                    python3 "$GITHUB_WORKSPACE/marvin_patch.py"
           V=$(sed -n 's/.*gradle-\([0-9.]*\)-[a-z]*\.zip/\1/p' gradle/wrapper/gradle-wrapper.properties); curl -sLo g.zip https://services.gradle.org/distributions/gradle-$V-bin.zip; unzip -q g.zip -d /tmp; /tmp/gradle-$V/bin/gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
