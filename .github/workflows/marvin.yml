@@ -39,4 +39,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: marvin-vpn
-          path: V2flyNG/app/build/outputs/apk/**/*.apk
+          path: V2flyNG/app/build/outputs/apk/**/*arm64-v8a*.apk
