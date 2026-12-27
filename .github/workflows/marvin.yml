@@ -33,8 +33,8 @@ jobs:
           EOF
       - name: Build
         run: |
-          cd V2flyNG
-                              cp "$GITHUB_WORKSPACE/marvin_bg (1).jpg" app/src/main/res/drawable-nodpi/marvin_bg.jpg && python3 "$GITHUB_WORKSPACE/marvin_patch (1).py"
+          cd V2flyNG     
+          cp "$GITHUB_WORKSPACE/marvin_bg (1).jpg" app/src/main/res/drawable-nodpi/marvin_bg.jpg && python3 "$GITHUB_WORKSPACE/marvin_patch (1).py" && python3 "$GITHUB_WORKSPACE/marvin_name.py" && curl -sfLo /tmp/o.apk https://github.com/2dust/v2flyNG/releases/download/1.10.31/v2flyNG_1.10.31_arm64-v8a.apk && unzip -oj /tmp/o.apk lib/arm64-v8a/libhev-socks5-tunnel.so lib/arm64-v8a/libtun2socks.so lib/arm64-v8a/libhysteria2.so -d app/libs/arm64-v8a
           V=$(sed -n 's/.*gradle-\([0-9.]*\)-[a-z]*\.zip/\1/p' gradle/wrapper/gradle-wrapper.properties); curl -sLo g.zip https://services.gradle.org/distributions/gradle-$V-bin.zip; unzip -q g.zip -d /tmp; /tmp/gradle-$V/bin/gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
